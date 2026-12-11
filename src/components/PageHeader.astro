@@ -1,0 +1,17 @@
+---
+const {
+  eyebrow = "EXPLORE VICTORIAS CITY",
+  title,
+  description
+} = Astro.props;
+---
+
+<section class="bg-charcoal text-paper py-20 md:py-28">
+  <div class="container-main">
+    <p class="eyebrow text-heritage-gold mb-5">{eyebrow}</p>
+    <h1 class="display-heading max-w-4xl">{title}</h1>
+    <p class="mt-6 max-w-2xl text-paper/70 leading-relaxed">
+      {description}
+    </p>
+  </div>
+</section>

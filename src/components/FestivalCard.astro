@@ -1,0 +1,46 @@
+---
+interface Props {
+  festival: {
+    id: string;
+    number: string;
+    title: string;
+    category: string;
+    description: string;
+    href: string;
+  };
+}
+
+const { festival } = Astro.props;
+---
+
+<article class="group flex h-full flex-col border border-[var(--border)] bg-[var(--surface)] p-6 transition-all duration-300 hover:-translate-y-1">
+
+  <div class="flex items-center justify-between">
+    <span class="font-display text-3xl text-crimson">
+      {festival.number}
+    </span>
+
+    <span class="text-[9px] font-bold uppercase tracking-widest text-[var(--muted)]">
+      {festival.category}
+    </span>
+  </div>
+
+  <div class="my-8 h-px bg-[var(--border)]"></div>
+
+  <h3 class="font-display text-3xl leading-tight">
+    {festival.title}
+  </h3>
+
+  <p class="mt-4 flex-1 text-sm leading-7 text-[var(--muted)]">
+    {festival.description}
+  </p>
+
+  <a
+    href={festival.href}
+    class="mt-8 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-crimson"
+  >
+    Explore festival
+    <span class="transition-transform group-hover:translate-x-2">→</span>
+  </a>
+
+</article>

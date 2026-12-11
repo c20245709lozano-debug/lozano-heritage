@@ -1,0 +1,50 @@
+---
+interface Props {
+  landmark: {
+    id: string;
+    number: string;
+    title: string;
+    subtitle: string;
+    category: string;
+    description: string;
+    href: string;
+    accent?: string;
+  };
+}
+
+const { landmark } = Astro.props;
+---
+
+<article class="group flex h-full flex-col border border-[var(--border)] bg-[var(--background)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-crimson hover:shadow-xl">
+
+  <div class="flex items-center justify-between">
+    <span class="font-display text-3xl text-heritage-gold">
+      {landmark.number}
+    </span>
+
+    <span class="text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--muted)]">
+      {landmark.category}
+    </span>
+  </div>
+
+  <div class="my-8 h-px bg-[var(--border)]"></div>
+
+  <p class="eyebrow">{landmark.subtitle}</p>
+
+  <h3 class="mt-4 font-display text-2xl leading-tight">
+    {landmark.title}
+  </h3>
+
+  <p class="mt-4 flex-1 text-sm leading-7 text-[var(--muted)]">
+    {landmark.description}
+  </p>
+
+  <a
+    href={landmark.href}
+    class="mt-8 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-crimson"
+  >
+    Discover more
+    <span class="transition-transform group-hover:translate-x-2">→</span>
+  </a>
+
+</article>

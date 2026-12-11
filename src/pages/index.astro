@@ -4,6 +4,14 @@ import Section from "../components/Section.astro";
 import LandmarkCard from "../components/LandmarkCard.astro";
 import FestivalCard from "../components/FestivalCard.astro";
 
+import angryChrist from "../assets/images/angry-christ.jpg";
+import sugarHeritage from "../assets/images/sugar-heritage.jpg";
+import landmarksPhoto from "../assets/images/landmarks-card.jpg";
+import festivalsPhoto from "../assets/images/festivals-card.jpg";
+import visitPhoto from "../assets/images/visit-card.jpg";
+
+
+
 import { landmarks } from "../data/landmarks.js";
 import { festivals } from "../data/festivals.js";
 
@@ -22,16 +30,17 @@ const featuredFestival = festivals[0];
 
     <div class="hero-pattern absolute inset-0 opacity-30"></div>
 
-    <!-- Decorative stained-glass shapes -->
-    <div class="pointer-events-none absolute -right-20 top-20 hidden h-[500px] w-[500px] rotate-12 border border-heritage-gold/30 md:block">
-      <div class="absolute inset-12 border border-crimson/70"></div>
-      <div class="absolute inset-24 border border-heritage-gold/40"></div>
-      <div class="absolute inset-0 grid grid-cols-2">
-        <div class="border-r border-heritage-gold/20 bg-crimson/10"></div>
-        <div class="bg-heritage-gold/5"></div>
-      </div>
+    <!-- Hero background photograph -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src={angryChrist.src}
+        alt="The Angry Christ mural at St. Joseph the Worker Chapel"
+        class="h-full w-full object-cover object-center opacity-40"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/90 to-charcoal/40"></div>
     </div>
 
+    <!-- Hero content -->
     <div class="container-main relative z-10 flex min-h-[680px] flex-col justify-center py-24 md:min-h-[760px]">
 
       <div class="max-w-4xl">
@@ -39,8 +48,8 @@ const featuredFestival = festivals[0];
         <div class="mb-10 flex items-center gap-4">
           <span class="h-px w-12 bg-heritage-gold"></span>
           <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-heritage-gold">
-  				CULTURAL HERITAGE & TOURISM GUIDE
-		</p>
+            CULTURAL HERITAGE & TOURISM GUIDE
+          </p>
         </div>
 
         <p class="mb-5 text-sm tracking-[0.15em] text-sugar/60">
@@ -117,12 +126,21 @@ const featuredFestival = festivals[0];
 
     <div class="grid gap-12 md:grid-cols-2 md:items-center">
 
-      <div class="relative min-h-[340px] overflow-hidden bg-crimson p-8 text-sugar md:min-h-[420px] md:p-12">
+      <!-- SUGAR HERITAGE PHOTO PANEL -->
+      <div class="relative min-h-[340px] overflow-hidden  p-8 text-sugar md:min-h-[420px] md:p-12">
 
-        <div class="absolute -right-10 -top-10 h-64 w-64 rotate-12 border border-heritage-gold/40"></div>
-        <div class="absolute -right-2 -top-2 h-48 w-48 rotate-12 border border-sugar/20"></div>
+        <!-- Sugar heritage background photograph -->
+        <img
+          src={sugarHeritage.src}
+          alt="Sugarcane landscape representing the sugar heritage of Negros Occidental"
+          class="absolute inset-0 h-full w-full object-cover opacity-30"
+        />
 
+        
+
+        <!-- Panel content -->
         <div class="relative z-10 flex h-full flex-col justify-between">
+
           <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-heritage-gold">
             THE IDENTITY OF A CITY
           </p>
@@ -140,10 +158,14 @@ const featuredFestival = festivals[0];
           <p class="max-w-xs text-sm leading-7 text-sugar/70">
             Three ways to understand the heritage and cultural character of Victorias City.
           </p>
+
         </div>
       </div>
 
+
+      <!-- DESTINATION DESCRIPTION -->
       <div>
+
         <p class="text-sm leading-8 text-[var(--muted)]">
           Located in Negros Occidental, Victorias City is closely associated
           with the history of sugar milling and the cultural development
@@ -157,7 +179,7 @@ const featuredFestival = festivals[0];
         </p>
 
         <p class="mt-6 text-sm leading-8 text-[var(--muted)]">
-         This website brings these stories together in one digital guide,
+          This website brings these stories together in one digital guide,
           encouraging visitors to appreciate the places, traditions,
           and artistic expressions that help define Victorias City.
         </p>
@@ -168,6 +190,7 @@ const featuredFestival = festivals[0];
         >
           Read the heritage stories →
         </a>
+
       </div>
 
     </div>
@@ -215,68 +238,111 @@ const featuredFestival = festivals[0];
   </Section>
 
 
-  <!-- EXPLORE MORE -->
-  <section class="relative overflow-hidden bg-charcoal py-24 text-sugar md:py-32">
 
-    <div class="container-main relative z-10">
+<!-- EXPLORE MORE -->
+<section class="relative overflow-hidden bg-charcoal py-24 text-sugar md:py-32">
 
-      <p class="eyebrow text-heritage-gold">
-        YOUR JOURNEY STARTS HERE
-      </p>
+  <div class="container-main relative z-10">
 
-      <h2 class="display-heading mt-6 max-w-3xl text-5xl md:text-7xl">
-        Every place has a story.
-        <span class="italic text-heritage-gold">
-          Come discover ours.
-        </span>
-      </h2>
+    <p class="eyebrow text-heritage-gold">
+      YOUR JOURNEY STARTS HERE
+    </p>
 
-      <p class="mt-7 max-w-xl text-sm leading-8 text-sugar/60">
-        Explore the landmarks, experience the celebrations, and plan
-        your visit to Victorias City.
-      </p>
+    <h2 class="display-heading mt-6 max-w-3xl text-5xl md:text-7xl">
+      Every place has a story.
+      <span class="italic text-heritage-gold">
+        Come discover ours.
+      </span>
+    </h2>
 
-      <div class="mt-14 grid gap-4 md:grid-cols-3">
+    <p class="mt-7 max-w-xl text-sm leading-8 text-sugar/60">
+      Explore the landmarks, experience the celebrations, and plan
+      your visit to Victorias City.
+    </p>
 
-        <a
-          href="/landmarks"
-          class="glass-panel group p-8 transition duration-300 hover:-translate-y-2 hover:bg-crimson"
-        >
-          <span class="text-xs tracking-widest text-heritage-gold">01 / HERITAGE</span>
-          <h3 class="mt-12 font-display text-3xl">Landmarks</h3>
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+
+      <!-- LANDMARKS CARD -->
+      <a
+        href="/landmarks"
+        class="glass-panel group overflow-hidden p-0 transition duration-300 hover:-translate-y-2 hover:bg-crimson"
+      >
+        <img
+          src={landmarksPhoto.src}
+          alt="Heritage landmarks of Victorias City"
+          class="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+
+        <div class="p-8">
+          <span class="text-xs tracking-widest text-heritage-gold">
+            01 / HERITAGE
+          </span>
+
+          <h3 class="mt-8 font-display text-3xl">Landmarks</h3>
+
           <p class="mt-4 text-sm text-sugar/60 group-hover:text-white">
             Discover historic places and remarkable attractions.
           </p>
-          <p class="mt-8 text-heritage-gold">Explore →</p>
-        </a>
 
-        <a
-          href="/festivals"
-          class="glass-panel group p-8 transition duration-300 hover:-translate-y-2 hover:bg-crimson"
-        >
-          <span class="text-xs tracking-widest text-heritage-gold">02 / CULTURE</span>
-          <h3 class="mt-12 font-display text-3xl">Festivals</h3>
+          <p class="mt-8 text-heritage-gold">Explore →</p>
+        </div>
+      </a>
+
+      <!-- FESTIVALS CARD -->
+      <a
+        href="/festivals"
+        class="glass-panel group overflow-hidden p-0 transition duration-300 hover:-translate-y-2 hover:bg-crimson"
+      >
+        <img
+          src={festivalsPhoto.src}
+          alt="Cultural celebrations and festivals in Victorias City"
+          class="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+
+        <div class="p-8">
+          <span class="text-xs tracking-widest text-heritage-gold">
+            02 / CULTURE
+          </span>
+
+          <h3 class="mt-8 font-display text-3xl">Festivals</h3>
+
           <p class="mt-4 text-sm text-sugar/60 group-hover:text-white">
             Learn about local celebrations and cultural traditions.
           </p>
-          <p class="mt-8 text-heritage-gold">Discover →</p>
-        </a>
 
-        <a
-          href="/visit"
-          class="glass-panel group p-8 transition duration-300 hover:-translate-y-2 hover:bg-crimson"
-        >
-          <span class="text-xs tracking-widest text-heritage-gold">03 / TRAVEL</span>
-          <h3 class="mt-12 font-display text-3xl">Visit</h3>
+          <p class="mt-8 text-heritage-gold">Discover →</p>
+        </div>
+      </a>
+
+      <!-- VISIT CARD -->
+      <a
+        href="/visit"
+        class="glass-panel group overflow-hidden p-0 transition duration-300 hover:-translate-y-2 hover:bg-crimson"
+      >
+        <img
+          src={visitPhoto.src}
+          alt="A scenic destination in Victorias City"
+          class="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+
+        <div class="p-8">
+          <span class="text-xs tracking-widest text-heritage-gold">
+            03 / TRAVEL
+          </span>
+
+          <h3 class="mt-8 font-display text-3xl">Visit</h3>
+
           <p class="mt-4 text-sm text-sugar/60 group-hover:text-white">
             Find practical visitor information and travel guidance.
           </p>
-          <p class="mt-8 text-heritage-gold">Plan your visit →</p>
-        </a>
 
-      </div>
+          <p class="mt-8 text-heritage-gold">Plan your visit →</p>
+        </div>
+      </a>
 
     </div>
-  </section>
+
+  </div>
+</section>
 
 </BaseLayout>

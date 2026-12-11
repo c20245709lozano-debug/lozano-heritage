@@ -42,5 +42,25 @@ export const landmarks = [
       "Explore a familiar city landmark and experience the everyday public spaces of Victorias City.",
     href: "/landmarks#victorias-plaza",
     accent: "gold"
-  }
+  },
+  {
+  id: "penalosa-farms",
+  number: "05",
+  title: "Peñalosa Farms",
+  subtitle: "Agricultural Landscape",
+  category: "Nature",
+  description: "Explore the agricultural landscape and rural character associated with Victorias City.",
+  href: "/visit",
+  accent: "gold"
+},
+{
+  id: "muscovado-smokestack",
+  number: "06",
+  title: "Historic Muscovado Mill Smokestack",
+  subtitle: "Industrial Heritage",
+  category: "Heritage",
+  description: "Discover a restored remnant of the city's sugar-industry history, locally known as Simboryo.",
+  href: "/visit",
+  accent: "crimson"
+}
 ];

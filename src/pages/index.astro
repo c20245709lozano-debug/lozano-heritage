@@ -1,11 +1,218 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import LandmarkCard from "../components/LandmarkCard.astro";
+import FestivalCard from "../components/FestivalCard.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { landmarks } from "../data/landmarks.js";
+import { festivals } from "../data/festivals.js";
+
+const featuredLandmarks = landmarks.slice(0, 2);
+const featuredFestival = festivals[0];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout
+  title="Victorias City | Discover Its Heritage"
+  description="Explore the milling heritage, sacred art, landmarks, and festivals of Victorias City, Negros Occidental."
+  activePath="/"
+>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-[680px] overflow-hidden bg-charcoal text-sugar md:min-h-[760px]">
+
+    <div class="hero-pattern absolute inset-0 opacity-30"></div>
+
+    <!-- Decorative stained-glass shapes -->
+    <div class="pointer-events-none absolute -right-20 top-20 hidden h-[500px] w-[500px] rotate-12 border border-heritage-gold/30 md:block">
+      <div class="absolute inset-12 border border-crimson/70"></div>
+      <div class="absolute inset-24 border border-heritage-gold/40"></div>
+      <div class="absolute inset-0 grid grid-cols-2">
+        <div class="border-r border-heritage-gold/20 bg-crimson/10"></div>
+        <div class="bg-heritage-gold/5"></div>
+      </div>
+    </div>
+
+    <div class="container-main relative z-10 flex min-h-[680px] flex-col justify-center py-24 md:min-h-[760px]">
+
+      <div class="max-w-4xl">
+
+        <div class="mb-10 flex items-center gap-4">
+          <span class="h-px w-12 bg-heritage-gold"></span>
+          <p class="text-[10px] font-bold uppercase tracking-[0.3em] text-heritage-gold">
+  				CULTURAL HERITAGE & TOURISM GUIDE
+		</p>
+        </div>
+
+        <p class="mb-5 text-sm tracking-[0.15em] text-sugar/60">
+          NEGROS OCCIDENTAL · PHILIPPINES
+        </p>
+
+        <h1 class="display-heading max-w-4xl text-6xl text-sugar sm:text-7xl md:text-8xl lg:text-[112px]">
+          Victorias
+          <span class="block italic text-heritage-gold">
+            City.
+          </span>
+        </h1>
+
+        <div class="mt-9 max-w-xl border-l-2 border-crimson pl-6">
+          <p class="font-display text-xl leading-relaxed text-sugar/90 md:text-2xl">
+            A City Forged in Sugar.
+            A Heritage Carved in Art.
+          </p>
+
+          <p class="mt-4 text-sm leading-7 text-sugar/60">
+            Discover a city where industrial heritage, extraordinary sacred
+            art, natural landscapes, and cultural traditions come together.
+          </p>
+        </div>
+
+        <div class="mt-10 flex flex-wrap items-center gap-6">
+
+          <a
+            href="/landmarks"
+            class="inline-flex items-center gap-4 bg-crimson px-7 py-4 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-heritage-gold hover:text-charcoal"
+          >
+            Explore Heritage
+            <span>→</span>
+          </a>
+
+          <a
+            href="/festivals"
+            class="text-xs font-bold uppercase tracking-widest text-sugar/80 transition hover:text-heritage-gold"
+          >
+            Discover Festivals
+          </a>
+
+        </div>
+      </div>
+
+      <div class="mt-20 flex items-end justify-between border-t border-sugar/20 pt-6">
+
+        <div>
+          <p class="text-[9px] uppercase tracking-[0.25em] text-sugar/50">
+            FEATURED DESTINATION
+          </p>
+          <p class="mt-2 font-display text-lg">
+            Victorias City, Negros Occidental
+          </p>
+        </div>
+
+        <p class="text-xs tracking-widest text-heritage-gold">
+          EXPLORE · DISCOVER · PRESERVE
+        </p>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- DESTINATION OVERVIEW -->
+  <Section
+    eyebrow="THE STORY OF VICTORIAS"
+    title="More than a city. A living heritage."
+    description="A closer look at the history, artistry, and cultural identity that make Victorias City a destination worth discovering."
+    id="overview"
+    className="bg-[var(--background)]"
+  >
+
+    <div class="grid gap-12 md:grid-cols-2 md:items-center">
+
+      <div class="relative min-h-[340px] overflow-hidden bg-crimson p-8 text-sugar md:min-h-[420px] md:p-12">
+
+        <div class="absolute -right-10 -top-10 h-64 w-64 rotate-12 border border-heritage-gold/40"></div>
+        <div class="absolute -right-2 -top-2 h-48 w-48 rotate-12 border border-sugar/20"></div>
+
+        <div class="relative z-10 flex h-full flex-col justify-between">
+          <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-heritage-gold">
+            THE IDENTITY OF A CITY
+          </p>
+
+          <div class="my-12">
+            <p class="font-display text-5xl leading-tight md:text-6xl">
+              Sugar.
+              <br />
+              Sacred Art.
+              <br />
+              <span class="italic text-heritage-gold">Stories.</span>
+            </p>
+          </div>
+
+          <p class="max-w-xs text-sm leading-7 text-sugar/70">
+            Three ways to understand the heritage and cultural character of Victorias City.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <p class="text-sm leading-8 text-[var(--muted)]">
+          Located in Negros Occidental, Victorias City is closely associated
+          with the history of sugar milling and the cultural development
+          of the region.
+        </p>
+
+        <p class="mt-6 text-sm leading-8 text-[var(--muted)]">
+          Its heritage extends beyond industrial history. The city is also
+          home to the remarkable Angry Christ mural at St. Joseph the Worker
+          Chapel, as well as natural attractions and local cultural celebrations.
+        </p>
+
+        <p class="mt-6 text-sm leading-8 text-[var(--muted)]">
+          HER-01 brings these stories together in one digital guide,
+          encouraging visitors to appreciate the places, traditions,
+          and artistic expressions that help define Victorias City.
+        </p>
+
+        <a
+          href="/landmarks"
+          class="mt-9 inline-flex items-center gap-4 border-b border-crimson pb-2 text-xs font-bold uppercase tracking-widest text-crimson transition hover:gap-7"
+        >
+          Read the heritage stories →
+        </a>
+      </div>
+
+    </div>
+  </Section>
+
+
+  <!-- FEATURED HIGHLIGHTS -->
+  <Section
+    eyebrow="DISCOVER SOMETHING REMARKABLE"
+    title="Stories worth exploring."
+    description="From extraordinary sacred art to the city's industrial legacy and cultural celebrations, discover selected highlights of Victorias City."
+    id="highlights"
+    className="bg-[var(--surface)]"
+  >
+
+    <div class="grid gap-5 md:grid-cols-3">
+
+      {featuredLandmarks.map((landmark) => (
+        <LandmarkCard landmark={landmark} />
+      ))}
+
+      {featuredFestival && (
+        <FestivalCard festival={featuredFestival} />
+      )}
+
+    </div>
+
+    <div class="mt-12 flex flex-wrap gap-6 border-t border-[var(--border)] pt-8">
+
+      <a
+        href="/landmarks"
+        class="text-xs font-bold uppercase tracking-widest text-crimson hover:underline"
+      >
+        View all landmarks →
+      </a>
+
+      <a
+        href="/festivals"
+        class="text-xs font-bold uppercase tracking-widest text-crimson hover:underline"
+      >
+        View cultural festivals →
+      </a>
+
+    </div>
+  </Section>
+
+
+</BaseLayout>

@@ -1,0 +1,126 @@
+---
+interface Props {
+    activePath?: string;
+}
+
+const { activePath = "/" } = Astro.props;
+
+const links = [
+    { label: "Home", href: "/" },
+    { label: "Landmarks", href: "/landmarks" },
+    { label: "Festivals", href: "/festivals" },
+    { label: "Visit", href: "/visit" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur-md">
+    <nav class="container-main flex h-[76px] items-center justify-between">
+        <a
+            href="/"
+            class="flex items-center gap-3"
+            aria-label="Victorias City Home"
+        >
+            <span class="flex h-10 w-10 items-center justify-center bg-crimson text-sugar font-display text-xl">
+                V.
+            </span>
+
+            <span class="leading-tight">
+                <span class="block font-display text-xl tracking-tight">
+                    Victorias City
+                </span>
+                <span class="block text-[9px] tracking-[0.18em] text-[var(--muted)]">
+                    HERITAGE & TOURISM GUIDE
+                </span>
+            </span>
+        </a>
+
+        <div class="hidden items-center gap-8 md:flex">
+            {links.map((link) => (
+                <a
+                    href={link.href}
+                    aria-current={activePath === link.href ? "page" : undefined}
+                    class:list={[
+                        "text-xs font-semibold tracking-wide transition-colors hover:text-crimson",
+                        activePath === link.href
+                            ? "text-crimson"
+                            : "text-[var(--muted)]",
+                    ]}
+                >
+                    {link.label}
+                </a>
+            ))}
+        </div>
+
+        <div class="flex items-center gap-3">
+            <button
+                type="button"
+                data-theme-toggle
+                aria-label="Toggle dark mode"
+                class="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] text-lg transition hover:border-crimson"
+            >
+                ◐
+            </button>
+
+            <button
+                type="button"
+                data-menu-toggle
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                class="flex h-10 w-10 items-center justify-center border border-[var(--border)] md:hidden"
+            >
+                ☰
+            </button>
+        </div>
+    </nav>
+
+    <div
+        data-mobile-menu
+        id="mobile-navigation"
+        class="hidden border-t border-[var(--border)] bg-[var(--background)] px-6 py-5 md:hidden"
+    >
+        <div class="flex flex-col gap-5">
+            {links.map((link) => (
+                <a
+                    href={link.href}
+                    aria-current={activePath === link.href ? "page" : undefined}
+                    class:list={[
+                        "text-sm font-semibold",
+                        activePath === link.href
+                            ? "text-crimson"
+                            : "text-[var(--muted)]",
+                    ]}
+                >
+                    {link.label}
+                </a>
+            ))}
+        </div>
+    </div>
+</header>
+
+<script>
+    const themeButton = document.querySelector("[data-theme-toggle]");
+    const menuButton = document.querySelector("[data-menu-toggle]");
+    const mobileMenu = document.querySelector("[data-mobile-menu]");
+
+    themeButton?.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+
+        try {
+            localStorage.setItem("victorias-theme", isDark ? "dark" : "light");
+        } catch (error) {
+            console.warn("Could not save theme preference.");
+        }
+    });
+
+    menuButton?.addEventListener("click", () => {
+        const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+
+        menuButton.setAttribute("aria-expanded", String(!isExpanded));
+        menuButton.setAttribute(
+            "aria-label",
+            isExpanded ? "Open navigation menu" : "Close navigation menu",
+        );
+
+        mobileMenu?.classList.toggle("hidden", isExpanded);
+    });
+</script>

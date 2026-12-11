@@ -6,45 +6,113 @@ interface Props {
     title: string;
     subtitle: string;
     category: string;
+    image: string;
     description: string;
-    href: string;
-    accent?: string;
+    history: string;
+    significance: string;
+    highlights: string[];
+    visitorNote: string;
   };
 }
 
 const { landmark } = Astro.props;
 ---
 
-<article class="group flex h-full flex-col border border-[var(--border)] bg-[var(--background)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-crimson hover:shadow-xl">
+<article
+  id={landmark.id}
+  class="group flex h-full flex-col overflow-hidden border border-[var(--border)] bg-[var(--background)] transition-all duration-300 hover:border-heritage-gold hover:shadow-xl"
+>
+  <!-- Landmark image -->
+  <div class="relative h-64 overflow-hidden bg-[var(--surface)] sm:h-72">
+    <img
+      src={landmark.image}
+      alt={landmark.title}
+      loading="lazy"
+      class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+    />
 
-  <div class="flex items-center justify-between">
-    <span class="font-display text-3xl text-heritage-gold">
-      {landmark.number}
-    </span>
+    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
 
-    <span class="text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--muted)]">
-      {landmark.category}
-    </span>
+    <div class="absolute bottom-5 left-6">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-white">
+        {landmark.number} / {landmark.category}
+      </p>
+    </div>
   </div>
 
-  <div class="my-8 h-px bg-[var(--border)]"></div>
+  <!-- Landmark information -->
+  <div class="flex flex-1 flex-col p-6 sm:p-8">
 
-  <p class="eyebrow">{landmark.subtitle}</p>
+    <div class="flex items-center justify-between gap-4">
+      <span class="font-display text-3xl text-heritage-gold">
+        {landmark.number}
+      </span>
 
-  <h3 class="mt-4 font-display text-2xl leading-tight">
-    {landmark.title}
-  </h3>
+      <span class="text-right text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--muted)]">
+        {landmark.category}
+      </span>
+    </div>
 
-  <p class="mt-4 flex-1 text-sm leading-7 text-[var(--muted)]">
-    {landmark.description}
-  </p>
+    <div class="my-6 h-px bg-[var(--border)]"></div>
 
-  <a
-    href={landmark.href}
-    class="mt-8 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-crimson"
-  >
-    Discover more
-    <span class="transition-transform group-hover:translate-x-2">→</span>
-  </a>
+    <p class="eyebrow">{landmark.subtitle}</p>
 
+    <h2 class="mt-3 font-display text-2xl leading-tight sm:text-3xl">
+      {landmark.title}
+    </h2>
+
+    <p class="mt-5 text-sm leading-7 text-[var(--muted)]">
+      {landmark.description}
+    </p>
+
+    <!-- History -->
+    <div class="mt-8">
+      <h3 class="font-display text-lg text-heritage-gold">
+        History & Background
+      </h3>
+
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">
+        {landmark.history}
+      </p>
+    </div>
+
+    <!-- Significance -->
+    <div class="mt-7 border-l-2 border-heritage-gold pl-5">
+      <h3 class="font-display text-lg">
+        Cultural Significance
+      </h3>
+
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">
+        {landmark.significance}
+      </p>
+    </div>
+
+    <!-- Highlights -->
+    <div class="mt-8">
+      <h3 class="font-display text-lg">
+        What to See
+      </h3>
+
+      <ul class="mt-4 space-y-3">
+        {landmark.highlights.map((highlight) => (
+          <li class="flex gap-3 text-sm leading-6 text-[var(--muted)]">
+            <span class="mt-0.5 text-heritage-gold">✦</span>
+            <span>{highlight}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Visitor note -->
+    <div class="mt-8 border-t border-[var(--border)] pt-6">
+      <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-crimson">
+        Before You Visit
+      </p>
+
+      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">
+        {landmark.visitorNote}
+      </p>
+    </div>
+
+  </div>
 </article>

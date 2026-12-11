@@ -4,43 +4,84 @@ interface Props {
     id: string;
     number: string;
     title: string;
+    subtitle: string;
     category: string;
+    schedule: string;
+    location: string;
     description: string;
-    href: string;
+    significance: string;
+    highlights: string[];
+    image: string;
   };
 }
 
 const { festival } = Astro.props;
 ---
 
-<article class="group flex h-full flex-col border border-[var(--border)] bg-[var(--surface)] p-6 transition-all duration-300 hover:-translate-y-1">
+<article
+  id={festival.id}
+  class="group overflow-hidden border border-[var(--border)] bg-[var(--background)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+>
+  <div class="relative h-64 overflow-hidden bg-[var(--surface)] md:h-72">
+    <img
+      src={festival.image}
+      alt={`${festival.title} in Victorias City`}
+      loading="lazy"
+      class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
 
-  <div class="flex items-center justify-between">
-    <span class="font-display text-3xl text-crimson">
-      {festival.number}
-    </span>
-
-    <span class="text-[9px] font-bold uppercase tracking-widest text-[var(--muted)]">
-      {festival.category}
-    </span>
+    <div class="absolute bottom-5 left-6">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-heritage-gold">
+        {festival.number} / {festival.category}
+      </p>
+      <h2 class="mt-2 font-display text-3xl text-[#F3E8D2] md:text-4xl">
+        {festival.title}
+      </h2>
+    </div>
   </div>
 
-  <div class="my-8 h-px bg-[var(--border)]"></div>
+  <div class="p-6 md:p-8">
+    <p class="eyebrow">{festival.subtitle}</p>
 
-  <h3 class="font-display text-3xl leading-tight">
-    {festival.title}
-  </h3>
+    <p class="mt-5 text-sm leading-8 text-[var(--muted)]">
+      {festival.description}
+    </p>
 
-  <p class="mt-4 flex-1 text-sm leading-7 text-[var(--muted)]">
-    {festival.description}
-  </p>
+    <div class="mt-7 grid gap-4 border-y border-[var(--border)] py-5 md:grid-cols-2">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-heritage-gold">
+          Usual schedule
+        </p>
+        <p class="mt-2 text-sm leading-6">{festival.schedule}</p>
+      </div>
 
-  <a
-    href={festival.href}
-    class="mt-8 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-crimson"
-  >
-    Explore festival
-    <span class="transition-transform group-hover:translate-x-2">→</span>
-  </a>
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-heritage-gold">
+          Location
+        </p>
+        <p class="mt-2 text-sm leading-6">{festival.location}</p>
+      </div>
+    </div>
 
+    <div class="mt-7">
+      <h3 class="font-display text-2xl">Cultural Significance</h3>
+      <p class="mt-3 text-sm leading-8 text-[var(--muted)]">
+        {festival.significance}
+      </p>
+    </div>
+
+    <div class="mt-7">
+      <h3 class="font-display text-xl">Festival Highlights</h3>
+
+      <ul class="mt-4 space-y-3">
+        {festival.highlights.map((highlight) => (
+          <li class="flex items-start gap-3 text-sm leading-6 text-[var(--muted)]">
+            <span class="mt-1 text-heritage-gold">✦</span>
+            <span>{highlight}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
 </article>

@@ -1,69 +1,137 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
 import LandmarkCard from "../components/LandmarkCard.astro";
+
 import { landmarks } from "../data/landmarks.js";
 ---
 
 <BaseLayout
   title="Landmarks | Victorias City"
-  description="Discover the cultural heritage, historic landmarks, and natural attractions of Victorias City, Negros Occidental."
+  description="Discover the historic landmarks, sacred art, industrial heritage, and natural attractions of Victorias City, Negros Occidental."
   activePath="/landmarks"
 >
-  <PageHeader
-    eyebrow="HERITAGE & NATURAL WONDERS"
-    title="Places That Tell Our Story."
-    description="From remarkable sacred art to the landscapes shaped by generations, discover the places that make Victorias City worth exploring."
-  />
 
-  <section class="py-16 md:py-24">
+  <!-- PAGE HEADER -->
+ <PageHeader
+  eyebrow="DISCOVER THE CITY"
+  title="Places That Tell Our Story."
+  description="Explore the landmarks, artistic treasures, and natural destinations that reveal the history and identity of Victorias City."
+  backgroundImage="/images/victorias-heritage-banner.png"
+/>
+
+  <!-- INTRODUCTION -->
+  <Section
+    eyebrow="A CITY OF STORIES"
+    title="Heritage in every direction."
+    description="From remarkable sacred art to the legacy of the sugar industry, every destination offers a different glimpse into Victorias City's cultural identity."
+    id="introduction"
+    className="bg-[var(--background)]"
+  >
+
+    <div class="grid gap-10 md:grid-cols-2 md:items-center">
+
+      <div>
+        <p class="text-sm leading-8 text-[var(--muted)]">
+          Victorias City holds a distinctive place in the history and
+          cultural landscape of Negros Occidental. Its landmarks reflect
+          the city's connections to industry, art, community, and nature.
+        </p>
+
+        <p class="mt-6 text-sm leading-8 text-[var(--muted)]">
+          This collection introduces visitors to notable places worth
+          discovering, from the internationally recognized sacred art
+          of St. Joseph the Worker Chapel to the natural surroundings
+          of Gawahon Eco-Park.
+        </p>
+      </div>
+
+      <div class="border-l-2 border-crimson pl-7 py-4">
+        <p class="font-display text-4xl leading-tight text-charcoal dark:text-sugar md:text-5xl">
+          Six places.
+          <br />
+          <span class="italic text-crimson">One living heritage.</span>
+        </p>
+
+        <p class="mt-5 text-sm leading-7 text-[var(--muted)]">
+          Discover the stories behind the places that help define
+          Victorias City.
+        </p>
+      </div>
+
+    </div>
+  </Section>
+
+
+  <!-- LANDMARK COLLECTION -->
+  <Section
+    eyebrow="THE LANDMARK COLLECTION"
+    title="Explore Victorias City."
+    description="Discover six featured destinations representing the city's sacred art, industrial history, local spaces, and natural surroundings."
+    id="landmark-collection"
+    className="bg-[var(--surface)]"
+  >
+
+    <div class="mb-10 flex items-center justify-between border-b border-[var(--border)] pb-5">
+      <p class="text-xs font-bold uppercase tracking-widest text-[var(--muted)]">
+        FEATURED PLACES
+      </p>
+
+      <p class="font-display text-2xl text-heritage-gold">
+        01 — 06
+      </p>
+    </div>
+
+    <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+
+      {landmarks.map((landmark) => (
+        <LandmarkCard landmark={landmark} />
+      ))}
+
+    </div>
+
+  </Section>
+
+
+  <!-- CLOSING SECTION -->
+  <section class="relative overflow-hidden bg-charcoal py-24 text-sugar md:py-28">
+
     <div class="container-main">
 
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-12">
-        <div>
-          <p class="eyebrow mb-3">DISCOVER THE CITY</p>
-          <h2 class="display-heading text-charcoal dark:text-paper">
-            Landmarks & Attractions
-          </h2>
-        </div>
+      <p class="eyebrow text-heritage-gold">
+        CONTINUE YOUR JOURNEY
+      </p>
 
-        <p class="max-w-md text-muted-brown dark:text-paper/60 leading-relaxed">
-          Explore the cultural, historical, and natural treasures found throughout Victorias City.
-        </p>
-      </div>
+      <h2 class="display-heading mt-6 max-w-3xl text-5xl md:text-7xl">
+        There is more
+        <span class="italic text-heritage-gold">to discover.</span>
+      </h2>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {landmarks.map((landmark) => (
-          <LandmarkCard landmark={landmark} />
-        ))}
-      </div>
+      <p class="mt-7 max-w-xl text-sm leading-8 text-sugar/60">
+        Beyond its landmarks, Victorias City comes alive through
+        its cultural celebrations and local traditions.
+      </p>
 
-      <div class="mt-20 border-t border-charcoal/15 dark:border-paper/15 pt-10">
-        <p class="eyebrow mb-3">CONTINUE EXPLORING</p>
-        <h2 class="text-3xl font-semibold text-charcoal dark:text-paper mb-4">
-          Experience more of Victorias.
-        </h2>
-        <p class="text-muted-brown dark:text-paper/60 mb-6 max-w-xl">
-          Discover the celebrations, traditions, and local experiences that bring the city to life.
-        </p>
+      <div class="mt-10 flex flex-wrap gap-5">
 
-        <div class="flex flex-wrap gap-4">
-          <a
-            href="/festivals"
-            class="inline-flex items-center bg-crimson text-paper px-6 py-3 rounded-full hover:opacity-85 transition"
-          >
-            Explore Festivals →
-          </a>
+        <a
+          href="/festivals"
+          class="inline-flex items-center gap-4 bg-crimson px-7 py-4 text-xs font-bold uppercase tracking-widest text-white transition hover:bg-heritage-gold hover:text-charcoal"
+        >
+          Explore Festivals →
+        </a>
 
-          <a
-            href="/visit"
-            class="inline-flex items-center border border-charcoal/30 dark:border-paper/30 text-charcoal dark:text-paper px-6 py-3 rounded-full hover:bg-charcoal/5 dark:hover:bg-paper/10 transition"
-          >
-            Plan Your Visit →
-          </a>
-        </div>
+        <a
+          href="/visit"
+          class="inline-flex items-center gap-4 border border-sugar/30 px-7 py-4 text-xs font-bold uppercase tracking-widest text-sugar transition hover:bg-sugar hover:text-charcoal"
+        >
+          Plan Your Visit →
+        </a>
+
       </div>
 
     </div>
   </section>
+
 </BaseLayout>

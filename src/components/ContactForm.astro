@@ -1,0 +1,125 @@
+---
+---
+
+<form action="/api/contact" method="POST" class="space-y-6">
+  <div>
+    <label for="name" class="mb-2 block text-sm font-semibold text-charcoal dark:text-[#F3E8D2]">
+      Full Name
+    </label>
+    <input
+      id="name"
+      name="name"
+      type="text"
+      required
+      maxlength="100"
+      autocomplete="name"
+      placeholder="Enter your full name"
+      class="w-full border border-charcoal/20 bg-transparent px-4 py-3 text-charcoal outline-none transition placeholder:text-muted-brown/70 focus:border-heritage-gold dark:border-white/20 dark:text-[#F3E8D2]"
+    />
+  </div>
+
+  <div>
+    <label for="email" class="mb-2 block text-sm font-semibold text-charcoal dark:text-[#F3E8D2]">
+      Email Address
+    </label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      required
+      maxlength="254"
+      autocomplete="email"
+      placeholder="you@example.com"
+      class="w-full border border-charcoal/20 bg-transparent px-4 py-3 text-charcoal outline-none transition placeholder:text-muted-brown/70 focus:border-heritage-gold dark:border-white/20 dark:text-[#F3E8D2]"
+    />
+  </div>
+
+  <div>
+    <div class="mb-2 flex items-center justify-between gap-4">
+      <label for="message" class="text-sm font-semibold text-charcoal dark:text-[#F3E8D2]">
+        Your Message
+      </label>
+
+      <span
+        id="word-count"
+        class="text-xs font-medium text-muted-brown dark:text-[#C5B9A8]"
+        aria-live="polite"
+      >
+        0 / 1000 words
+      </span>
+    </div>
+
+    <textarea
+      id="message"
+      name="message"
+      rows="5"
+      required
+      maxlength="10000"
+      placeholder="Write your inquiry or feedback here..."
+      class="w-full resize-y border border-charcoal/20 bg-transparent px-4 py-3 text-charcoal outline-none transition placeholder:text-muted-brown/70 focus:border-heritage-gold dark:border-white/20 dark:text-[#F3E8D2]"
+    ></textarea>
+
+    <p class="mt-2 text-xs text-muted-brown dark:text-[#C5B9A8]">
+      Maximum of 1,000 words.
+    </p>
+  </div>
+
+  <!-- Honeypot spam protection -->
+  <div class="hidden" aria-hidden="true">
+    <label for="website">Website</label>
+    <input
+      id="website"
+      name="website"
+      type="text"
+      tabindex="-1"
+      autocomplete="off"
+    />
+  </div>
+
+  <button
+    type="submit"
+    class="w-full bg-charcoal px-6 py-4 text-sm font-semibold uppercase tracking-widest text-[#F3E8D2] transition hover:bg-heritage-gold hover:text-charcoal dark:bg-heritage-gold dark:text-charcoal"
+  >
+    Send Inquiry
+  </button>
+
+  <p class="text-xs leading-6 text-muted-brown dark:text-[#C5B9A8]">
+    Your information will only be used to respond to your inquiry.
+  </p>
+</form>
+
+<script>
+  const messageInput = document.querySelector<HTMLTextAreaElement>("#message");
+  const wordCount = document.querySelector<HTMLElement>("#word-count");
+
+  const MAX_WORDS = 1000;
+
+  if (messageInput && wordCount) {
+    const updateWordCount = () => {
+      const words = messageInput.value.trim()
+        ? messageInput.value.trim().split(/\s+/).length
+        : 0;
+
+      wordCount.textContent = `${words} / ${MAX_WORDS} words`;
+
+      wordCount.classList.toggle("text-red-600", words > MAX_WORDS);
+      wordCount.classList.toggle("text-muted-brown", words <= MAX_WORDS);
+    };
+
+    messageInput.addEventListener("input", updateWordCount);
+
+    messageInput.form?.addEventListener("submit", (event) => {
+      const words = messageInput.value.trim()
+        ? messageInput.value.trim().split(/\s+/).length
+        : 0;
+
+      if (words > MAX_WORDS) {
+        event.preventDefault();
+        wordCount.textContent = `${words} / ${MAX_WORDS} words — limit exceeded`;
+        messageInput.focus();
+      }
+    });
+
+    updateWordCount();
+  }
+</script>

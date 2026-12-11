@@ -1,0 +1,242 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import ContactForm from "../components/ContactForm.astro";
+---
+
+<BaseLayout
+  title="Plan Your Visit | Victorias City"
+  description="Plan your visit to Victorias City, Negros Occidental. Discover travel information, visitor tips, and ways to get in touch."
+  activePath="/visit"
+>
+  <!-- PAGE HEADER -->
+  <PageHeader
+    eyebrow="PLAN YOUR JOURNEY"
+    title="Experience the Heritage of Victorias."
+    description="From historic landmarks to cultural traditions, discover what makes Victorias City a destination worth exploring."
+    backgroundImage="/images/victorias-heritage-banner.png"
+  />
+
+  <!-- INTRODUCTION -->
+  <Section
+    eyebrow="BEFORE YOU ARRIVE"
+    title="A Little Preparation Goes a Long Way."
+    description="Make the most of your visit by learning about the city, planning your route, and preparing for its local attractions."
+    className="reveal"
+  >
+    <div class="grid gap-6 md:grid-cols-3">
+      <article class="border border-charcoal/10 p-7 dark:border-white/10">
+        <span class="font-display text-4xl text-heritage-gold">01</span>
+        <h3 class="mt-5 font-display text-2xl text-charcoal dark:text-[#F3E8D2]">
+          Discover
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-muted-brown dark:text-[#C5B9A8]">
+          Explore the city's heritage landmarks, sacred art, natural attractions, and cultural traditions.
+        </p>
+      </article>
+
+      <article class="border border-charcoal/10 p-7 dark:border-white/10">
+        <span class="font-display text-4xl text-heritage-gold">02</span>
+        <h3 class="mt-5 font-display text-2xl text-charcoal dark:text-[#F3E8D2]">
+          Prepare
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-muted-brown dark:text-[#C5B9A8]">
+          Check transportation options, weather conditions, attraction accessibility, and local schedules before traveling.
+        </p>
+      </article>
+
+      <article class="border border-charcoal/10 p-7 dark:border-white/10">
+        <span class="font-display text-4xl text-heritage-gold">03</span>
+        <h3 class="mt-5 font-display text-2xl text-charcoal dark:text-[#F3E8D2]">
+          Experience
+        </h3>
+        <p class="mt-3 text-sm leading-7 text-muted-brown dark:text-[#C5B9A8]">
+          Enjoy the city's culture, appreciate its history, and respect the communities and places you visit.
+        </p>
+      </article>
+    </div>
+  </Section>
+
+  <!-- HOW TO GET THERE -->
+  <Section
+    eyebrow="GETTING HERE"
+    title="Finding Your Way to Victorias."
+    description="Victorias City is located in Negros Occidental, in the northwestern part of Negros Island."
+    className="reveal"
+  >
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <div class="overflow-hidden">
+        <img
+          src="/images/visit.jpg"
+          alt="Heritage scenery representing Victorias City"
+          class="h-[320px] w-full object-cover md:h-[420px]"
+          loading="lazy"
+        />
+      </div>
+
+      <div>
+        <p class="text-sm leading-8 text-muted-brown dark:text-[#C5B9A8]">
+          Visitors can reach Victorias City by land from Bacolod City and other nearby destinations in Negros Occidental. Public transportation and private vehicles are among the available ways to travel.
+        </p>
+
+        <div class="mt-7 space-y-5">
+          <div class="border-l-2 border-heritage-gold pl-5">
+            <h3 class="font-display text-xl text-charcoal dark:text-[#F3E8D2]">
+              From Bacolod City
+            </h3>
+            <p class="mt-2 text-sm leading-7 text-muted-brown dark:text-[#C5B9A8]">
+              Travel north by road using available public transportation or a private vehicle.
+            </p>
+          </div>
+
+          <div class="border-l-2 border-heritage-gold pl-5">
+            <h3 class="font-display text-xl text-charcoal dark:text-[#F3E8D2]">
+              Within Victorias City
+            </h3>
+            <p class="mt-2 text-sm leading-7 text-muted-brown dark:text-[#C5B9A8]">
+              Local transportation can help visitors reach different attractions and destinations around the city.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- BEST TIME TO VISIT -->
+  <Section
+    eyebrow="WHEN TO VISIT"
+    title="Choose Your Season."
+    description="Victorias City offers different experiences throughout the year. Consider the weather and local celebrations when planning your trip."
+    className="reveal"
+  >
+    <div class="grid gap-6 md:grid-cols-2">
+      <article class="relative overflow-hidden bg-charcoal p-8 text-[#F3E8D2] md:p-10">
+        <p class="eyebrow text-heritage-gold">DRY SEASON</p>
+        <h3 class="mt-5 font-display text-3xl">December to May</h3>
+        <p class="mt-5 text-sm leading-8 text-[#D7CBB9]">
+          Generally a convenient period for outdoor sightseeing and exploring the city's attractions. Remember to bring sun protection and drinking water.
+        </p>
+      </article>
+
+      <article class="relative overflow-hidden border border-charcoal/10 bg-paper p-8 dark:border-white/10 dark:bg-[#302C27] md:p-10">
+        <p class="eyebrow text-heritage-gold">RAINY SEASON</p>
+        <h3 class="mt-5 font-display text-3xl text-charcoal dark:text-[#F3E8D2]">
+          June to November
+        </h3>
+        <p class="mt-5 text-sm leading-8 text-muted-brown dark:text-[#C5B9A8]">
+          Expect occasional rainfall. Check weather updates before visiting outdoor attractions and prepare appropriate clothing.
+        </p>
+      </article>
+    </div>
+
+    <p class="mt-6 text-xs leading-6 text-muted-brown dark:text-[#C5B9A8]">
+      Seasonal descriptions are general guidance. Actual weather conditions may vary.
+    </p>
+  </Section>
+
+  <!-- TOURISM OFFICE -->
+  <Section
+    eyebrow="LOCAL ASSISTANCE"
+    title="Need More Information?"
+    description="For updated information about local attractions, visitor services, schedules, and community events, contact the appropriate city tourism office."
+    className="reveal"
+  >
+    <div class="grid gap-8 border border-charcoal/10 p-7 dark:border-white/10 md:grid-cols-2 md:p-10">
+      <div>
+        <p class="eyebrow text-heritage-gold">TOURISM INFORMATION</p>
+        <h3 class="mt-4 font-display text-2xl text-charcoal dark:text-[#F3E8D2]">
+          Victorias City
+        </h3>
+        <p class="mt-4 text-sm leading-7 text-muted-brown dark:text-[#C5B9A8]">
+          Contact the city's tourism office or official city channels for the latest visitor information and assistance.
+        </p>
+      </div>
+
+      <div class="border-t border-charcoal/10 pt-6 dark:border-white/10 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+        <p class="eyebrow text-heritage-gold">OFFICE HOURS</p>
+        <h3 class="mt-4 font-display text-2xl text-charcoal dark:text-[#F3E8D2]">
+          Confirm Before Visiting
+        </h3>
+        <p class="mt-4 text-sm leading-7 text-muted-brown dark:text-[#C5B9A8]">
+          Office schedules and availability may change. Please verify current operating hours through official city channels before making a visit.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <!-- VISITOR TIPS -->
+  <Section
+    eyebrow="TRAVEL RESPONSIBLY"
+    title="A Few Things to Remember."
+    description="Help preserve the beauty, history, and traditions of Victorias City during your visit."
+    className="reveal"
+  >
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {[
+        {
+          number: "01",
+          title: "Respect Sacred Places",
+          text: "Observe proper behavior and follow photography guidelines inside religious sites.",
+        },
+        {
+          number: "02",
+          title: "Keep Places Clean",
+          text: "Dispose of waste properly and help maintain the cleanliness of attractions.",
+        },
+        {
+          number: "03",
+          title: "Support Local Culture",
+          text: "Appreciate local traditions, crafts, food, and community celebrations.",
+        },
+        {
+          number: "04",
+          title: "Stay Informed",
+          text: "Check local announcements, weather conditions, and attraction schedules.",
+        },
+      ].map((tip) => (
+        <article class="border-t-2 border-heritage-gold pt-5">
+          <span class="font-display text-3xl text-heritage-gold">{tip.number}</span>
+          <h3 class="mt-4 font-display text-xl text-charcoal dark:text-[#F3E8D2]">
+            {tip.title}
+          </h3>
+          <p class="mt-3 text-sm leading-7 text-muted-brown dark:text-[#C5B9A8]">
+            {tip.text}
+          </p>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <!-- CONTACT FORM -->
+  <section id="contact" class="reveal bg-charcoal px-6 py-24 md:py-32">
+    <div class="container-main">
+      <div class="grid gap-12 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <p class="eyebrow text-heritage-gold">GET IN TOUCH</p>
+
+          <h2 class="mt-6 max-w-xl font-display text-4xl leading-tight text-[#F3E8D2] md:text-6xl">
+            Have Questions About Your Visit?
+          </h2>
+
+          <p class="mt-6 max-w-lg text-base leading-8 text-[#C5B9A8]">
+            We would love to hear from you. Send us your questions, suggestions, or feedback about exploring the heritage and culture of Victorias City.
+          </p>
+
+          <div class="mt-10 border-l-2 border-heritage-gold pl-5">
+            <p class="font-display text-xl text-[#F3E8D2]">
+              Every journey begins with curiosity.
+            </p>
+            <p class="mt-2 text-sm leading-7 text-[#C5B9A8]">
+              Discover the stories, traditions, and places that make Victorias City unique.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-paper p-6 dark:bg-[#302C27] md:p-9">
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

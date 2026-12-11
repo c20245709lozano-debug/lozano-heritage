@@ -40,9 +40,8 @@ const { landmark } = Astro.props;
     </div>
   </div>
 
-  <!-- Landmark information -->
+  <!-- Landmark preview -->
   <div class="flex flex-1 flex-col p-6 sm:p-8">
-
     <div class="flex items-center justify-between gap-4">
       <span class="font-display text-3xl text-heritage-gold">
         {landmark.number}
@@ -65,54 +64,100 @@ const { landmark } = Astro.props;
       {landmark.description}
     </p>
 
-    <!-- History -->
-    <div class="mt-8">
-      <h3 class="font-display text-lg text-heritage-gold">
-        History & Background
-      </h3>
+    <!-- Expandable details -->
+    <details class="landmark-details mt-7 border-t border-[var(--border)] pt-5">
+      <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-2 font-semibold text-heritage-gold transition hover:text-crimson [&::-webkit-details-marker]:hidden">
+        <span class="text-xs uppercase tracking-[0.15em]">
+          Explore Full Details
+        </span>
 
-      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">
-        {landmark.history}
-      </p>
-    </div>
+        <span class="details-icon flex h-8 w-8 shrink-0 items-center justify-center border border-heritage-gold text-lg transition-transform duration-300">
+          +
+        </span>
+      </summary>
 
-    <!-- Significance -->
-    <div class="mt-7 border-l-2 border-heritage-gold pl-5">
-      <h3 class="font-display text-lg">
-        Cultural Significance
-      </h3>
+      <div class="details-content pt-6">
+        <!-- History -->
+        <div>
+          <h3 class="font-display text-lg text-heritage-gold">
+            History & Background
+          </h3>
 
-      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">
-        {landmark.significance}
-      </p>
-    </div>
+          <p class="mt-3 text-sm leading-7 text-[var(--muted)]">
+            {landmark.history}
+          </p>
+        </div>
 
-    <!-- Highlights -->
-    <div class="mt-8">
-      <h3 class="font-display text-lg">
-        What to See
-      </h3>
+        <!-- Significance -->
+        <div class="mt-7 border-l-2 border-heritage-gold pl-5">
+          <h3 class="font-display text-lg">
+            Cultural Significance
+          </h3>
 
-      <ul class="mt-4 space-y-3">
-        {landmark.highlights.map((highlight) => (
-          <li class="flex gap-3 text-sm leading-6 text-[var(--muted)]">
-            <span class="mt-0.5 text-heritage-gold">✦</span>
-            <span>{highlight}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+          <p class="mt-3 text-sm leading-7 text-[var(--muted)]">
+            {landmark.significance}
+          </p>
+        </div>
 
-    <!-- Visitor note -->
-    <div class="mt-8 border-t border-[var(--border)] pt-6">
-      <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-crimson">
-        Before You Visit
-      </p>
+        <!-- Highlights -->
+        <div class="mt-8">
+          <h3 class="font-display text-lg">
+            What to See
+          </h3>
 
-      <p class="mt-3 text-sm leading-7 text-[var(--muted)]">
-        {landmark.visitorNote}
-      </p>
-    </div>
+          <ul class="mt-4 space-y-3">
+            {landmark.highlights.map((highlight) => (
+              <li class="flex gap-3 text-sm leading-6 text-[var(--muted)]">
+                <span class="mt-0.5 text-heritage-gold">✦</span>
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
+        <!-- Visitor note -->
+        <div class="mt-8 border-t border-[var(--border)] pt-6">
+          <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-crimson">
+            Before You Visit
+          </p>
+
+          <p class="mt-3 text-sm leading-7 text-[var(--muted)]">
+            {landmark.visitorNote}
+          </p>
+        </div>
+      </div>
+    </details>
   </div>
 </article>
+
+<style>
+  .landmark-details[open] .details-icon {
+    transform: rotate(45deg);
+  }
+
+  .landmark-details .details-content {
+    animation: reveal-details 300ms ease-out;
+  }
+
+  @keyframes reveal-details {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .landmark-details .details-content {
+      animation: none;
+    }
+
+    .landmark-details .details-icon {
+      transition: none;
+    }
+  }
+</style>

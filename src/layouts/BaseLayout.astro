@@ -3,6 +3,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
 
+
 interface Props {
   title?: string;
   description?: string;
@@ -49,6 +50,8 @@ const {
     </main>
 
     <Footer />
-
+    <script>
+  import "../scripts/animations.js";
+</script>
   </body>
 </html>

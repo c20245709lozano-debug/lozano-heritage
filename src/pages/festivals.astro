@@ -23,7 +23,8 @@ import { festivals } from "../data/festivals.js";
     eyebrow="THE FESTIVAL COLLECTION"
     title="A City That Celebrates."
     description="From charter anniversary festivities to religious traditions and the heritage of the sugar industry, every celebration carries a story."
-  >
+    className="reveal"
+    >
     <div class="grid gap-8 lg:grid-cols-2">
       {festivals.map((festival) => (
         <FestivalCard festival={festival} />
@@ -35,7 +36,8 @@ import { festivals } from "../data/festivals.js";
     eyebrow="BE A RESPECTFUL VISITOR"
     title="Celebrate With Respect."
     description="Festivals are more meaningful when visitors appreciate the people, traditions, and communities behind them."
-  >
+     className="reveal"  
+    >
     <div class="grid gap-6 md:grid-cols-2">
       <article class="border border-[var(--border)] p-7">
         <span class="font-display text-3xl text-heritage-gold">01</span>
@@ -71,7 +73,7 @@ import { festivals } from "../data/festivals.js";
     </div>
   </Section>
 
-  <section class="bg-charcoal px-6 py-20 text-center text-[#F3E8D2]"
+ <section class="reveal bg-charcoal px-6 py-20 text-center text-[#F3E8D2]"
   style="background-image: linear-gradient(rgba(25, 23, 21, 0.72), rgba(25, 23, 21, 0.82)), url('/images/festival.jpg');">
     
     <p class="eyebrow text-heritage-gold">YOUR NEXT STOP</p>

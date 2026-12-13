@@ -208,6 +208,209 @@ import ContactForm from "../components/ContactForm.astro";
     </div>
   </Section>
 
+  <!-- INTERACTIVE ITINERARY PLANNER -->
+  <Section
+    eyebrow="MAKE IT YOUR JOURNEY"
+    title="Build Your Victorias Experience."
+    description="Choose the landmarks and cultural experiences you'd love to explore. Create your own travel shortlist and start planning your visit."
+    className="reveal"
+  >
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <p class="eyebrow text-heritage-gold">YOUR PERSONAL TRAVEL PLANNER</p>
+        <p class="mt-2 text-sm text-muted-brown dark:text-[#C5B9A8]">
+          Select the experiences that interest you.
+        </p>
+      </div>
+
+      <div class="border border-heritage-gold/40 px-5 py-3">
+        <span id="selection-count" class="font-display text-2xl text-heritage-gold">0</span>
+        <span class="ml-1 text-xs uppercase tracking-widest text-muted-brown dark:text-[#C5B9A8]">
+          selected
+        </span>
+      </div>
+    </div>
+
+    <!-- LANDMARKS -->
+    <div class="mb-10">
+      <div class="mb-5 flex items-center gap-4">
+        <h3 class="font-display text-2xl text-charcoal dark:text-[#F3E8D2]">
+          Heritage & Landmarks
+        </h3>
+        <div class="h-px flex-1 bg-charcoal/10 dark:bg-white/10"></div>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+        <label class="planner-option group cursor-pointer border border-charcoal/10 p-5 transition-all hover:border-heritage-gold dark:border-white/10">
+          <input
+            type="checkbox"
+            class="planner-checkbox mb-5 h-4 w-4 accent-[#B89555]"
+            data-title="St. Joseph the Worker Chapel (Angry Christ)"
+            data-type="Landmark"
+          />
+          <span class="block text-xs uppercase tracking-widest text-heritage-gold">
+            01 / Sacred Art
+          </span>
+          <h4 class="mt-3 font-display text-xl text-charcoal dark:text-[#F3E8D2]">
+            St. Joseph the Worker Chapel
+          </h4>
+          <p class="mt-2 text-sm leading-6 text-muted-brown dark:text-[#C5B9A8]">
+            Discover the iconic Angry Christ mural and the city's remarkable religious heritage.
+          </p>
+        </label>
+
+        <label class="planner-option group cursor-pointer border border-charcoal/10 p-5 transition-all hover:border-heritage-gold dark:border-white/10">
+          <input
+            type="checkbox"
+            class="planner-checkbox mb-5 h-4 w-4 accent-[#B89555]"
+            data-title="VMC Steam Locomotives"
+            data-type="Landmark"
+          />
+          <span class="block text-xs uppercase tracking-widest text-heritage-gold">
+            02 / Industrial Heritage
+          </span>
+          <h4 class="mt-3 font-display text-xl text-charcoal dark:text-[#F3E8D2]">
+            VMC Steam Locomotives
+          </h4>
+          <p class="mt-2 text-sm leading-6 text-muted-brown dark:text-[#C5B9A8]">
+            Explore a part of the city's sugar industry and industrial history.
+          </p>
+        </label>
+
+        <label class="planner-option group cursor-pointer border border-charcoal/10 p-5 transition-all hover:border-heritage-gold dark:border-white/10">
+          <input
+            type="checkbox"
+            class="planner-checkbox mb-5 h-4 w-4 accent-[#B89555]"
+            data-title="Gawahon Eco-Park"
+            data-type="Landmark"
+          />
+          <span class="block text-xs uppercase tracking-widest text-heritage-gold">
+            03 / Nature
+          </span>
+          <h4 class="mt-3 font-display text-xl text-charcoal dark:text-[#F3E8D2]">
+            Gawahon Eco-Park
+          </h4>
+          <p class="mt-2 text-sm leading-6 text-muted-brown dark:text-[#C5B9A8]">
+            Experience the natural scenery and outdoor attractions of Victorias City.
+          </p>
+        </label>
+
+        <label class="planner-option group cursor-pointer border border-charcoal/10 p-5 transition-all hover:border-heritage-gold dark:border-white/10">
+          <input
+            type="checkbox"
+            class="planner-checkbox mb-5 h-4 w-4 accent-[#B89555]"
+            data-title="Victorias Plaza"
+            data-type="Landmark"
+          />
+          <span class="block text-xs uppercase tracking-widest text-heritage-gold">
+            04 / City Life
+          </span>
+          <h4 class="mt-3 font-display text-xl text-charcoal dark:text-[#F3E8D2]">
+            Victorias Plaza
+          </h4>
+          <p class="mt-2 text-sm leading-6 text-muted-brown dark:text-[#C5B9A8]">
+            Take time to appreciate the city's public spaces and local atmosphere.
+          </p>
+        </label>
+
+      </div>
+    </div>
+
+    <!-- FESTIVALS -->
+    <div class="mb-10">
+      <div class="mb-5 flex items-center gap-4">
+        <h3 class="font-display text-2xl text-charcoal dark:text-[#F3E8D2]">
+          Festivals & Culture
+        </h3>
+        <div class="h-px flex-1 bg-charcoal/10 dark:bg-white/10"></div>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+
+        <label class="planner-option group cursor-pointer border border-charcoal/10 p-6 transition-all hover:border-heritage-gold dark:border-white/10">
+          <input
+            type="checkbox"
+            class="planner-checkbox mb-5 h-4 w-4 accent-[#B89555]"
+            data-title="Kalamayan Festival"
+            data-type="Festival"
+          />
+          <span class="block text-xs uppercase tracking-widest text-heritage-gold">
+            05 / Local Celebration
+          </span>
+          <h4 class="mt-3 font-display text-2xl text-charcoal dark:text-[#F3E8D2]">
+            Kalamayan Festival
+          </h4>
+          <p class="mt-3 text-sm leading-7 text-muted-brown dark:text-[#C5B9A8]">
+            Discover one of the city's cultural celebrations and appreciate its local traditions.
+          </p>
+        </label>
+
+        <label class="planner-option group cursor-pointer border border-charcoal/10 p-6 transition-all hover:border-heritage-gold dark:border-white/10">
+          <input
+            type="checkbox"
+            class="planner-checkbox mb-5 h-4 w-4 accent-[#B89555]"
+            data-title="Malihaw Festival"
+            data-type="Festival"
+          />
+          <span class="block text-xs uppercase tracking-widest text-heritage-gold">
+            06 / Local Celebration
+          </span>
+          <h4 class="mt-3 font-display text-2xl text-charcoal dark:text-[#F3E8D2]">
+            Malihaw Festival
+          </h4>
+          <p class="mt-3 text-sm leading-7 text-muted-brown dark:text-[#C5B9A8]">
+            Include this cultural experience in your exploration of Victorias City's local identity.
+          </p>
+        </label>
+
+      </div>
+    </div>
+
+    <!-- PLANNER BUTTONS -->
+    <div class="flex flex-col gap-4 sm:flex-row">
+      <button
+        id="generate-plan"
+        type="button"
+        class="bg-charcoal px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#F3E8D2] transition-all hover:bg-heritage-gold hover:text-charcoal"
+      >
+        Build My Itinerary
+      </button>
+
+      <button
+        id="clear-plan"
+        type="button"
+        class="border border-charcoal/20 px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-charcoal transition-all hover:border-heritage-gold dark:border-white/20 dark:text-[#F3E8D2]"
+      >
+        Clear Selection
+      </button>
+    </div>
+
+    <!-- GENERATED ITINERARY -->
+    <div
+      id="itinerary-result"
+      class="mt-10 hidden border border-heritage-gold/40 bg-paper p-7 dark:bg-[#302C27] md:p-10"
+      aria-live="polite"
+    >
+      <p class="eyebrow text-heritage-gold">YOUR VICTORIAS EXPERIENCE</p>
+
+      <h3 class="mt-4 font-display text-3xl text-charcoal dark:text-[#F3E8D2]">
+        Your journey, your way.
+      </h3>
+
+      <p class="mt-3 text-sm leading-7 text-muted-brown dark:text-[#C5B9A8]">
+        Here's your personalized travel shortlist based on the experiences you selected.
+      </p>
+
+      <div id="itinerary-list" class="mt-8 space-y-4"></div>
+
+      <p class="mt-7 border-t border-charcoal/10 pt-5 text-xs leading-6 text-muted-brown dark:border-white/10 dark:text-[#C5B9A8]">
+        Note: Festival schedules and attraction availability may vary. Verify current schedules and visitor arrangements before your trip. This shortlist does not represent a confirmed route or booking.
+      </p>
+    </div>
+
+  </Section>
+
   <!-- CONTACT FORM -->
   <section id="contact" class="reveal bg-charcoal px-6 py-24 md:py-32">
     <div class="container-main">
@@ -239,4 +442,109 @@ import ContactForm from "../components/ContactForm.astro";
       </div>
     </div>
   </section>
+
+  <!-- ITINERARY PLANNER SCRIPT -->
+  <script>
+    const plannerCheckboxes = document.querySelectorAll<HTMLInputElement>(
+      ".planner-checkbox"
+    );
+
+    const selectionCount = document.getElementById("selection-count");
+    const generateButton = document.getElementById("generate-plan");
+    const clearButton = document.getElementById("clear-plan");
+    const itineraryResult = document.getElementById("itinerary-result");
+    const itineraryList = document.getElementById("itinerary-list");
+
+    function updateSelectionCount() {
+      const selected = document.querySelectorAll<HTMLInputElement>(
+        ".planner-checkbox:checked"
+      );
+
+      if (selectionCount) {
+        selectionCount.textContent = String(selected.length);
+      }
+
+      plannerCheckboxes.forEach((checkbox) => {
+        const card = checkbox.closest(".planner-option");
+
+        if (card) {
+          card.classList.toggle("border-heritage-gold", checkbox.checked);
+          card.classList.toggle("bg-heritage-gold/5", checkbox.checked);
+        }
+      });
+    }
+
+    plannerCheckboxes.forEach((checkbox) => {
+      checkbox.addEventListener("change", updateSelectionCount);
+    });
+
+    generateButton?.addEventListener("click", () => {
+      const selected = Array.from(plannerCheckboxes).filter(
+        (checkbox) => checkbox.checked
+      );
+
+      if (!itineraryResult || !itineraryList) return;
+
+      if (selected.length === 0) {
+        alert("Please select at least one destination or cultural experience.");
+        return;
+      }
+
+      itineraryList.innerHTML = "";
+
+      selected.forEach((checkbox, index) => {
+        const title = checkbox.dataset.title || "Selected experience";
+        const type = checkbox.dataset.type || "Experience";
+
+        const item = document.createElement("div");
+        item.className =
+          "flex items-start gap-5 border-b border-charcoal/10 pb-4 dark:border-white/10";
+
+        const number = document.createElement("span");
+        number.className =
+          "font-display text-2xl text-heritage-gold";
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        const details = document.createElement("div");
+
+        const category = document.createElement("p");
+        category.className =
+          "text-xs uppercase tracking-widest text-heritage-gold";
+        category.textContent = type;
+
+        const name = document.createElement("h4");
+        name.className =
+          "mt-2 font-display text-xl text-charcoal dark:text-[#F3E8D2]";
+        name.textContent = title;
+
+        details.append(category, name);
+        item.append(number, details);
+        itineraryList.appendChild(item);
+      });
+
+      itineraryResult.classList.remove("hidden");
+
+      itineraryResult.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+
+    clearButton?.addEventListener("click", () => {
+      plannerCheckboxes.forEach((checkbox) => {
+        checkbox.checked = false;
+      });
+
+      itineraryResult?.classList.add("hidden");
+
+      if (itineraryList) {
+        itineraryList.innerHTML = "";
+      }
+
+      updateSelectionCount();
+    });
+
+    updateSelectionCount();
+  </script>
+
 </BaseLayout>

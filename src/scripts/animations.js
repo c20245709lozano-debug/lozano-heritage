@@ -131,10 +131,16 @@ heroTimeline
 // 4. Scroll progress indicator
 const progressBar = document.querySelector(".scroll-progress");
 
-if (progressBar && !prefersReducedMotion) {
+if (progressBar) {
   gsap.to(progressBar, {
     scaleX: 1,
     ease: "none",
+    onUpdate: () => {
+      const progress = Math.round(
+        Number(gsap.getProperty(progressBar, "scaleX")) * 100
+      );
+      progressBar.setAttribute("aria-valuenow", String(progress));
+    },
     scrollTrigger: {
       trigger: document.documentElement,
       start: "top top",
